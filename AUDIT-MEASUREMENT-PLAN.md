@@ -1,3 +1,5 @@
+> **Implementation update — November 4, 2026:** Public code now emits local `rielart:measure` CustomEvents with allowlisted, nonpersonal parameters. There is no external analytics collector. The short contact form confirms success inline; measure a successful provider response, not direct `/thanks/` visits. Event and service identifiers in the historical proposal below are superseded by `assets/js/site.js`.
+
 # RielArt Measurement Plan
 
 **Prepared:** 2026-07-27  

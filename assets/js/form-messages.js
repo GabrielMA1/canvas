@@ -11,10 +11,10 @@
   function messageFor(control) {
     const { validity, type } = control;
     if (validity.valueMissing) {
-      if (type === "radio") return "Choose the service you are interested in, or “I am not sure yet.”";
+      if (type === "radio") return "Choose the service you are interested in, or “Help me choose.”";
       if (type === "checkbox") return "Please agree to the privacy terms so RielArt can review your inquiry.";
       if (control instanceof HTMLSelectElement) return "Select an option.";
-      if (type === "email") return "Enter your work email.";
+      if (type === "email") return "Enter your email address.";
       return "This field is required.";
     }
     if (validity.typeMismatch && type === "email") return "Enter an email address such as name@yourcompany.com.";

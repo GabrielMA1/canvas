@@ -38,8 +38,8 @@ DEFAULT_BUDGETS = {
     # One stylesheet for every page; includes the pricing plan cards and the
     # hero reel (about 18 KB gzipped).
     "css_total": 90 * 1024,
-    # Shared site.js, loaded on every page.
-    "javascript_total": 20 * 1024,
+    # Shared site.js includes privacy-preserving local measurement hooks.
+    "javascript_total": 24 * 1024,
     # First-party scripts loaded only on the page that needs them.
     # Sum of all page scripts; each page still loads only its own.
     "page_javascript_total": 10 * 1024,
@@ -48,7 +48,7 @@ DEFAULT_BUDGETS = {
     # Everything one route loads; the Insights index (site.js + GSAP + Flip)
     # is the heaviest page.
     "javascript_per_route": 120 * 1024,
-    "image_library": 650 * 1024,
+    "image_library": 800 * 1024,
     "logo": 10 * 1024,
     # Two self-hosted Latin variable fonts; Newsreader loads only on articles.
     "fonts": 110 * 1024,

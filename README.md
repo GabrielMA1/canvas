@@ -4,7 +4,7 @@ Static, dependency-free production website for RielArt. Deploy the repository’
 
 ## Public commercial model
 
-Approved by the owner on October 22, 2026 and simplified the same month. Headline: **The art your business deserves.** RielArt sells three single services and one bundle:
+Approved by the owner on October 22, 2026, with the conversion and portfolio update on November 4, 2026. Headline: **Websites & ads for small service businesses.** RielArt sells three single services and one bundle:
 
 - **Brand & Website Launch — $349 USD one time**, paid $175 at project start and $174 when the site goes live
 - **Ad Videos — $99 USD per video** (animation up to 30 seconds, vertical and square, ready in 1–3 business days)
@@ -15,34 +15,40 @@ Extras: **Business Email & Workspace Setup — from $129 USD one time**, **Googl
 
 Advertising spend is separate and is paid by the client directly to Google or Meta (shown to visitors as “Facebook & Instagram”). The general site CTA is **Get Started**, linking to `/contact/#project-inquiry`. Service-specific actions are **Start Your Launch**, **Order an Ad Video**, **Start Advertising**, and **Become a Growth Partner**. There are no public Stripe checkout links.
 
-### New client offer (active)
+### November 4, 2026 release
 
-Every page has a thin banner, “Open to new clients: 10% off your first month*”, whose asterisk links to a small-print note at the foot of the page (`#offer-terms-note`): 10% off the first month of Ads Management or Growth Partner with a 3-month commitment; ad budget not included. The same terms appear under the Pricing plans (`#plans-footnote`), in the FAQ, and in Terms (`#new-client-offer`). To end the offer, remove the `offer-banner` aside and the `offer-terms` footer paragraph from every page, the asterisks and footnote on Pricing, the FAQ entries (homepage and FAQ page, including JSON-LD), and the Terms paragraph, then run the audit.
+The introductory discount has ended for new inquiries; accepted agreements retain their terms. Current standard prices remain $349 / $99 / $249 per month / $399 per month.
+
+Website delivery: first draft in **2–4 business days**; typical launch in **5–7 business days** after the complete brief, approved content and account access arrive, with prompt consolidated feedback and approvals. Videos remain **1–3 business days** after required assets arrive.
+
+The homepage and portfolio now show Clear Day (an explicitly AI-assisted fictional brand visualization), Form & Field (an original coded website concept), and original motion-design samples. These are not client case studies or results. Three completed 12-second sound-off MP4 samples and posters are included in `videos/`. See `VIDEO-UPLOADS.md` for provenance and regeneration.
+
+The contact form requires only service, name, email, one brief and consent. Optional business details, extras and ad qualifications remain available. Local `rielart:measure` events prepare analytics integration; no external analytics account or reporting is active. Record verified form success, not direct visits to `/thanks/`.
 
 Support beyond these offers is available only as a separately reviewed inquiry. **Ask About a Custom Scope** links to `/contact/?service=custom-scope#project-inquiry`; it does not create another package, price, or promise of availability.
 
 Future approved payment links have one internal configuration location: `config/payment-links.json`. Both values remain `null` until approved and tested. The `config/` directory is excluded from the GitHub Pages build.
 
-## Search and visibility (October 2026)
+## Search and visibility (November 2026)
 
 - Page titles and descriptions use the words customers search for (“small business website design”, “video ads”, “Google Ads & Facebook Ads management”) with the price where it helps.
-- The homepage H1 opens with a plain keyword line (“Websites, video ads & online advertising for small businesses”) above the brand line, and a “Made for small businesses like yours” section names the kinds of businesses served.
-- Organization schema carries a slogan and `knowsAbout`; every service page has Service schema with current prices; FAQ pages have FAQPage schema; the sitemap lists all 27 public pages with current dates.
+- The homepage H1 names the offer and audience (“Websites & ads for small service businesses”), followed by US/Canada service coverage, scope, price and delivery timing.
+- Organization schema carries a slogan and `knowsAbout`; every service page has Service schema with current prices; FAQ pages have FAQPage schema; the sitemap lists all 25 indexable pages with current dates.
 - Service pages link to the matching guides, and the guides link back to the services.
 
-Owner-only steps that matter most for Google: verify rielart.com in Google Search Console and Bing Webmaster Tools and submit `https://rielart.com/sitemap.xml`; create and verify a Google Business Profile (service-area business, no public address needed); ask the first clients for Google reviews; upload the three ad videos; and add a real client project to Work as soon as one is approved.
+Owner-only steps that matter most for Google: verify rielart.com in Google Search Console and Bing Webmaster Tools and submit `https://rielart.com/sitemap.xml`; create and verify a Google Business Profile only if the business meets Google’s in-person customer-contact eligibility requirements (online-only businesses are not eligible); connect the chosen analytics account; ask the first clients for reviews; and add a real client project to Work as soon as one is approved.
 
 ## Site structure
 
-- `index.html` — homepage: new-client banner, “The art your business deserves.” beside a CSS motion-graphics reel of the four services ending on a social ad that brings in a customer message (pausable; still frame under reduced motion), the problem statement, the three-offer price board with the Growth Partner band, an Extras row, the ad-video showcase, Why RielArt, Google/Meta comparison, process with a Client Portal strip, labelled work, FAQ, and final inquiry CTA
+- `index.html` — homepage: specific service-business headline, finished design concept, visible price and delivery time, two labelled website concepts, offer comparison, three playable ad samples, ownership and process explanations, FAQ and inquiry CTA
 - `services/` — overview of the four offers, the Extras row, and a plain-language guide to where to start
-- `services/brand-website-launch/` — detailed $399 launch scope, two-part payment, and an optional business-email cross-reference
+- `services/brand-website-launch/` — detailed $349 launch scope, two-part payment, and an optional business-email cross-reference
 - `services/ad-videos/` — Ad Videos scope, formats, delivery, exclusions, usage, and the three video slots
 - `services/focused-ads-management/` — plain-language Ads Management scope ($249/month), a four-step explainer, Google and Facebook & Instagram explanations, and the Growth Partner section (`#growth-partner`)
-- `pricing/` — plan cards in the style of software pricing pages: a Services | Extras switch (`assets/js/pricing-plans.js`; both groups show without JavaScript), four plan cards with Growth Partner printed in solid ink as “Best value”, three extras cards (business email, Google Business Profile, extra page), small-print offer terms, a custom-scope line, the “Why Growth Partner costs less” receipt, and what each price covers
+- `pricing/` — plan cards in the style of software pricing pages: a Services | Extras switch (`assets/js/pricing-plans.js`; both groups show without JavaScript), four plan cards with Growth Partner printed in solid ink as “Best value”, three extras cards (business email, Google Business Profile, extra page), minimum-term and third-party-cost explanations, a custom-scope line, the “Why Growth Partner costs less” receipt, and what each price covers
 - `process/` — four-step customer-facing process
-- `portfolio/` — RielArt's own site as the internal project (real screenshots of this site), design decisions, and flagged representative concepts with structural scope sketches
-- `about/` — company approach, operating principles, ownership, and service area
+- `portfolio/` — two clearly labelled fictional website concepts, a playable motion sample, and screenshots of RielArt’s earlier site iteration as an internal project
+- `about/` — Gabriel Macovei’s founder introduction, company approach, operating principles, ownership, and service area
 - `faq/` — detailed commercial, business-email setup, and delivery answers
 - `blog/` — searchable Insights index and eleven educational articles, including “How Much Does a Small Business Website Cost in 2026?” and “Google Ads vs Facebook Ads” (Advertising category)
 - `contact/` — canonical inquiry with four primary choices plus “not sure”, optional Extras checkboxes (business email, Google Business Profile, extra pages), conditional advertising questions, and preserved query context
@@ -52,9 +58,9 @@ Owner-only steps that matter most for Google: verify rielart.com in Google Searc
 - `assets/fonts/` — self-hosted Archivo and Newsreader Latin variable WOFF2 files with their SIL OFL 1.1 licence
 - `assets/js/site.js` — theme, active navigation, menus, FAQ, filter, conditional form, and validation behaviour
 - `assets/js/motion-insights.js` — GSAP Flip for the Insights topic filter (loaded on `/blog/` only)
-- `assets/js/hero-reel.js` — pause control and off-screen pausing for the homepage reel
-- `assets/js/video-slots.js` — turns each video slot from placeholder to playable video once its file exists in `videos/` (homepage and Ad Videos page only)
-- `videos/` — owner-uploaded ad videos; see `VIDEO-UPLOADS.md`
+- `assets/js/hero-reel.js` — retained legacy reel helper; not loaded by the current homepage
+- `assets/js/video-slots.js` — controls completed samples, pauses other players on play, and provides an error fallback; MP4 files load only when requested
+- `videos/` — three completed original motion-design samples and posters; see `VIDEO-UPLOADS.md`
 - `assets/js/form-messages.js` — inline, field-level validation messages (loaded on `/contact/` only)
 - `assets/js/vendor/` — pinned GSAP 3.15.0 core and Flip, written by `tools/vendor.mjs`; there is deliberately no `package.json`
 - `tools/vendor.mjs` — re-vendors pinned browser libraries with `npm pack` and prints their SHA-256

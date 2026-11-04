@@ -60,7 +60,7 @@ PUBLIC_PAGE_COUNT = 27
 # Owner-supplied ad videos referenced by the video slots. Until each file is
 # uploaded the slot shows a placeholder, and the audit reports a warning
 # instead of a missing-asset failure.
-PENDING_MEDIA_UPLOADS = {
+REQUIRED_SAMPLE_MEDIA = {
     "/videos/rielart-ad-01.mp4",
     "/videos/rielart-ad-02.mp4",
     "/videos/rielart-ad-03.mp4",
@@ -1058,16 +1058,10 @@ def main() -> int:
                 root, page.path.resolve(), asset.url
             )
             if is_local and target is None:
-                if urlsplit(asset.url).path in PENDING_MEDIA_UPLOADS:
-                    warnings.append(
-                        f"{relative}:{asset.line}: ad video awaiting owner "
-                        f"upload ({asset.url})"
-                    )
-                else:
-                    critical.append(
-                        f"{relative}:{asset.line}: local {asset.kind} asset does "
-                        f"not exist ({asset.url})"
-                    )
+                critical.append(
+                    f"{relative}:{asset.line}: local {asset.kind} asset does "
+                    f"not exist ({asset.url})"
+                )
 
         form_count += len(page.forms)
         known_ids = {element_id for element_id, _ in page.ids}
@@ -2293,8 +2287,8 @@ def main() -> int:
                 f"{expected_section!r}"
             )
 
-    current_css_cache_reference = "site.css?v=20261022simple1"
-    current_js_cache_reference = "site.js?v=20261022simple1"
+    current_css_cache_reference = "site.css?v=20261104launch1"
+    current_js_cache_reference = "site.js?v=20261104launch1"
     retired_cache_references = (
         "site.css?v=20261024reel2",
         "site.js?v=20261024reel2",
@@ -2527,7 +2521,7 @@ def main() -> int:
 
     homepage_text = page_visible("index.html")
     approved_headline = (
-        "The art your business deserves."
+        "Websites & ads for small service businesses."
     )
     if approved_headline not in homepage_text:
         critical.append("index.html: approved homepage headline is missing")
@@ -2676,7 +2670,7 @@ def main() -> int:
         )
 
     optional_price_context_pattern = re.compile(
-        r'<(?P<tag>aside|section|div|fieldset|article|p)\b'
+        r'<(?P<tag>aside|section|div|fieldset|article|p|tr)\b'
         r'(?=[^>]*\bdata-optional-service=["\']business-email-workspace["\'])'
         r'[^>]*>(?P<body>.*?)</(?P=tag)\s*>',
         re.I | re.S,
@@ -2701,6 +2695,7 @@ def main() -> int:
         "pricing/index.html": 2,
         "services/brand-website-launch/index.html": 1,
         "contact/index.html": 2,
+        "blog/small-business-website-cost/index.html": 1,
         "faq/index.html": 4,
         "terms/index.html": 1,
     }
@@ -2867,8 +2862,8 @@ def main() -> int:
 
     combined_scope_copy = (
         "Choosing more than one service? You get everything listed on each "
-        "card. If you want three or more, Growth Partner is usually the "
-        "better deal."
+        "card. If you need the website, ongoing ads and two videos each month, "
+        "compare Growth Partner. Choose only the work you need."
     )
     if combined_scope_copy.casefold() not in refined_pricing_text.casefold():
         critical.append(
@@ -3012,7 +3007,7 @@ def main() -> int:
         "RielArt looks after your brand, website, videos, and ads in one "
         "place—and everything stays in your name.",
         "Flat fees—never a percentage of ad spend.",
-        "You own everything.",
+        "Ownership, explained upfront.",
         "One team makes it all.",
     )
     for phrase in homepage_ads_phrases:
@@ -3190,10 +3185,10 @@ def main() -> int:
                     f"{contact_relative}: {meta_key} must be exactly "
                     "'Contact RielArt'"
                 )
-        if contact_page.h1_text != ["Let’s talk about your business."]:
+        if contact_page.h1_text != ["Tell us what you need."]:
             critical.append(
                 f"{contact_relative}: H1 must be exactly "
-                "'Let’s talk about your business.'"
+                "'Tell us what you need.'"
             )
 
         contact_schema_names: list[str] = []
@@ -3232,12 +3227,7 @@ def main() -> int:
             "name",
             "business_name",
             "email",
-            "country",
             "website",
-            "business_description",
-            "improvement_goal",
-            "target_market",
-            "desired_timeline",
             "preferred_platform",
             "advertising_location",
             "monthly_ad_budget",
@@ -3255,6 +3245,9 @@ def main() -> int:
                 "contact/index.html: existing form field(s) are missing: "
                 + ", ".join(missing_contact_fields)
             )
+        required_names = {control.name for control in form.controls if control.required}
+        if required_names != {"service_interest", "name", "email", "message", "privacy_consent"}:
+            critical.append("contact/index.html: first inquiry must require only service, name, email, brief and consent")
         service_choices = {
             unescape(control.value)
             for control in form.controls
@@ -3451,9 +3444,8 @@ def main() -> int:
         for required_success_fragment in (
             'id="contact-success-title"',
             "Thank you — your inquiry has been sent.",
-            "RielArt will review your business, website, market, and selected "
-            "service, then reply to the work email you provided with the "
-            "recommended next step.",
+            "RielArt will review your brief and reply to the email you provided "
+            "with a recommendation and the next step.",
             "Submitting an inquiry does not automatically accept a project.",
             'href="/"',
             'href="/pricing/"',

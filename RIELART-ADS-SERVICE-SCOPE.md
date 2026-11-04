@@ -5,7 +5,7 @@ Public name since the October 2026 simplification: **Ads Management** (formerly 
 ## Commercial terms
 
 **RielArt management fee:** $249 USD per month (Growth Partner, $399 USD per month, adds Brand & Website Launch, two new ad videos per month, business email setup, and Google Business Profile setup)  
-**Commitment:** None, month to month. Growth Partner has a 3-month minimum. New clients who commit to 3 months get 10% off the first month.  
+**Commitment:** None, month to month. Growth Partner has a 3-month minimum.
 **Advertising spend:** Paid separately by the client directly to Google or Meta  
 **Standard platform:** One — Google Ads or Meta Ads  
 **Standard market:** One country or one clearly defined regional market  
@@ -105,7 +105,7 @@ RielArt reviews the existing website or landing page for:
 - tracking capability;
 - advertising-policy compatibility.
 
-When important issues would limit campaign performance, RielArt may recommend correcting the website or completing Brand & Website Launch first. Not every advertising client is required to buy the $499 service.
+When important issues would limit campaign performance, RielArt may recommend correcting the website or completing Brand & Website Launch first. Not every advertising client is required to buy the $349 service.
 
 ## Included website-edit allowance
 

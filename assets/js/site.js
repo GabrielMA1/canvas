@@ -6,6 +6,33 @@
   const desktopNavigation = window.matchMedia("(min-width: 1081px)");
   root.classList.add("js");
 
+  // Local, consent-neutral event hooks. Nothing is stored or sent by this layer.
+  // An approved analytics adapter can listen for "rielart:measure" later.
+  const measuredServices = new Set(["brand-website-launch", "ad-videos", "focused-ads-management", "growth-partner", "not-sure"]);
+  const measuredEvents = new Set(["service_cta_click", "booking_click", "email_click", "contact_form_start", "contact_form_attempt", "contact_form_error", "contact_form_success"]);
+  function measure(event, service = "", context = "") {
+    if (!measuredEvents.has(event)) return;
+    const detail = { event };
+    try {
+      detail.page_path = new URL(document.querySelector('link[rel="canonical"]').href).pathname;
+    } catch { detail.page_path = "/"; }
+    if (measuredServices.has(service)) detail.service_id = service;
+    if (["header", "main", "footer", "validation", "delivery", "network"].includes(context)) detail.context = context;
+    document.dispatchEvent(new CustomEvent("rielart:measure", { detail: Object.freeze(detail) }));
+  }
+  document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element ? event.target.closest("a") : null;
+    if (!link) return;
+    const location = link.closest("header") ? "header" : link.closest("footer") ? "footer" : "main";
+    try {
+      const url = new URL(link.href);
+      if (url.origin === window.location.origin && url.pathname === "/contact/") {
+        measure("service_cta_click", url.searchParams.get("service"), location);
+      } else if (url.hostname === "calendly.com") measure("booking_click", "", location);
+      else if (url.protocol === "mailto:") measure("email_click", "", location);
+    } catch {}
+  });
+
   const themeButtons = [...document.querySelectorAll("[data-theme-toggle]")];
 
   function setTheme(theme, persist = false) {
@@ -290,6 +317,8 @@
   const contactForms = [...document.querySelectorAll("[data-contact-form]")];
   const invalidFormMessage = "Please review the highlighted required fields.";
   const invalidStatusFrames = new WeakMap();
+  const startedForms = new WeakSet();
+  const formService = (form) => form.querySelector('[name="service_interest"]:checked')?.dataset.serviceValue || "";
 
   let requestedService = "";
   try {
@@ -345,6 +374,7 @@
     status.textContent = "";
     const frame = window.requestAnimationFrame(() => {
       status.textContent = invalidFormMessage;
+      measure("contact_form_error", formService(form), "validation");
       invalidStatusFrames.delete(form);
     });
     invalidStatusFrames.set(form, frame);
@@ -458,10 +488,14 @@
     const businessEmailControl = form.querySelector("[data-business-email-workspace]");
     if (businessEmailControl instanceof HTMLInputElement) {
       const preparedStatus=form.querySelector("[data-optional-setup-status]");
-      if (businessEmailRequested) businessEmailControl.checked=true;
+      if (businessEmailRequested) {
+        businessEmailControl.checked = true;
+        const extras = form.querySelector("[data-inquiry-extras]");
+        if (extras instanceof HTMLDetailsElement) extras.open = true;
+      }
       const syncBusinessEmail = () => {
         if (preparedStatus) preparedStatus.hidden = !businessEmailControl.checked;
-        if (businessEmailRequested) contextField.value = businessEmailControl.checked ? inquiryContext : "";
+        if (businessEmailRequested && contextField) contextField.value = businessEmailControl.checked ? inquiryContext : "";
       };
       syncBusinessEmail();
       businessEmailControl.addEventListener("change", syncBusinessEmail);
@@ -483,6 +517,10 @@
       form.addEventListener(eventName, (event) => {
         const control = event.target;
         if (!(control instanceof HTMLInputElement || control instanceof HTMLSelectElement || control instanceof HTMLTextAreaElement)) return;
+        if (!startedForms.has(form) && control.name !== "_gotcha") {
+          startedForms.add(form);
+          measure("contact_form_start", formService(form));
+        }
         if (control instanceof HTMLInputElement && control.name === "service_interest") {
           updateAdvertisingFields(form);
         }
@@ -503,6 +541,8 @@
       const button = form.querySelector('[type="submit"]');
       if (!button) return;
 
+      const selectedService = formService(form);
+      measure("contact_form_attempt", selectedService);
       form.dataset.submitting = "true";
       form.setAttribute("aria-busy", "true");
 
@@ -525,6 +565,7 @@
         const payload = await readFormspreePayload(response);
 
         if (!response.ok) {
+          measure("contact_form_error", selectedService, "delivery");
           restoreForm(form, { clearStatus: false });
           setFormStatus(form, formspreeErrorMessage(payload), {
             focus: true,
@@ -533,6 +574,7 @@
           return;
         }
 
+        measure("contact_form_success", selectedService);
         if (!showContactSuccess(form)) {
           restoreForm(form, { clearStatus: false });
           setFormStatus(form, "Thank you — your inquiry has been sent.", {
@@ -541,6 +583,7 @@
           });
         }
       } catch {
+        measure("contact_form_error", selectedService, "network");
         restoreForm(form, { clearStatus: false });
         setFormStatus(
           form,
